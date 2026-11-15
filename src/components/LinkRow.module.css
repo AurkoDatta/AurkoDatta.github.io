@@ -1,0 +1,117 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.6rem, 1.2vw, 0.9rem);
+}
+
+/* Glass pills. On hover a pool of ink spreads from where the pointer came in,
+   and a band of light sweeps across. */
+.link {
+  --fill: var(--rust);
+  --on-fill: var(--on-rust);
+  position: relative;
+  display: block;
+  padding: 0.95rem 1.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  font-family: var(--font-label);
+  font-size: clamp(0.74rem, 0.68rem + 0.26vw, 0.88rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color 0.35s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.link:nth-child(2) {
+  --fill: var(--indigo);
+  --on-fill: var(--on-indigo);
+}
+
+.link:nth-child(3) {
+  --fill: var(--brass);
+  --on-fill: var(--on-brass);
+}
+
+.link::before {
+  content: '';
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fill);
+  translate: -50% -50%;
+  transition: width 0.6s var(--ease-out);
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%);
+  translate: -120% 0;
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--on-fill);
+}
+
+.link:hover::before,
+.link:focus-visible::before {
+  width: 260%;
+}
+
+.link:hover::after {
+  translate: 120% 0;
+  transition: translate 0.9s var(--ease-out) 0.1s;
+}
+
+.mask {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+.label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55em;
+}
+
+.arrow {
+  letter-spacing: 0;
+  transition: transform 0.45s var(--ease-back);
+}
+
+.link:hover .arrow {
+  transform: translate(0.15em, -0.15em) rotate(45deg);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 3px;
+}
+
+.row[data-mode='pending'] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .row[data-mode='live'] .link {
+    animation: land 1s var(--ease-out) backwards;
+    animation-delay: calc(2.5s + var(--i) * 0.08s);
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+    filter: blur(8px);
+  }
+}

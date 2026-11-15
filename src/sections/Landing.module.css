@@ -1,0 +1,259 @@
+.landing {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 6rem var(--gutter) 9rem;
+  overflow: hidden;
+}
+
+.canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.landing[data-mode='live'] .canvas {
+  opacity: 1;
+}
+
+.center {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.5rem, 4vh, 2.75rem);
+}
+
+/* One line of fact above the name. */
+.chip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.8rem;
+  margin: 0;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: rise 1s var(--ease-out) 2.3s backwards;
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--rust);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--rust) 60%, transparent);
+  animation: ping 2.2s ease-out infinite;
+}
+
+.sep {
+  width: 1.5rem;
+  height: 1px;
+  background: var(--ink-faint);
+}
+
+/* Two five-letter words, stacked into one block. The canvas draws them as
+   glass; this DOM copy is what assistive tech reads and what is pressed. */
+.name {
+  display: grid;
+  justify-items: center;
+  font-family: var(--font-block);
+  font-size: min(19.5vw, 29svh);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.name span {
+  display: block;
+}
+
+.first {
+  color: var(--ink);
+}
+
+.last {
+  color: var(--rust);
+}
+
+.landing[data-mode='pending'] .name {
+  visibility: hidden;
+}
+
+.landing[data-mode='live'] .name span {
+  color: transparent;
+}
+
+/* The three steps of the activity. */
+.brief {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: clamp(1.25rem, 4vh, 2.25rem);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1.6rem;
+  width: max-content;
+  max-width: calc(100% - var(--gutter) * 2);
+  margin: 0;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  --tx: -50%;
+  translate: -50% 0;
+  animation: rise 1s var(--ease-out) 2.9s backwards;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.step {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--rust);
+  color: var(--on-rust);
+  font-size: 0.66rem;
+  letter-spacing: 0;
+}
+
+.item:nth-child(2) .step {
+  background: var(--indigo);
+  color: var(--on-indigo);
+}
+
+.item:nth-child(3) .step {
+  background: var(--brass);
+  color: var(--on-brass);
+}
+
+/* A line that keeps falling, to say there is more below. */
+.scroll {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: clamp(5.25rem, 11vh, 7rem);
+  width: 1px;
+  height: 3rem;
+  overflow: hidden;
+  background: var(--rule);
+  animation: rise 1s var(--ease-out) 2.7s backwards;
+}
+
+.scroll span {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  animation: fall 1.8s var(--ease-in-out) infinite;
+}
+
+.touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .mouse {
+    display: none;
+  }
+
+  .touch {
+    display: inline;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: var(--tx, 0) 1rem;
+  }
+}
+
+@keyframes ping {
+  80%,
+  100% {
+    box-shadow: 0 0 0 0.6rem transparent;
+  }
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@media (max-width: 760px) {
+  .name {
+    font-size: min(18.2vw, 24svh);
+  }
+
+  .landing {
+    padding-bottom: 12rem;
+  }
+
+  .brief {
+    flex-direction: column;
+    align-items: flex-start;
+    border-radius: var(--radius);
+  }
+
+  .scroll {
+    display: none;
+  }
+
+  .sep {
+    display: none;
+  }
+
+  .chip {
+    flex-direction: column;
+    gap: 0.25rem;
+    border-radius: var(--radius);
+    font-size: 0.62rem;
+    text-align: center;
+  }
+
+  .dot {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip,
+  .brief,
+  .scroll,
+  .scroll span,
+  .dot {
+    animation: none;
+  }
+}

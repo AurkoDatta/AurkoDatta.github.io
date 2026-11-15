@@ -1,0 +1,184 @@
+.bench {
+  margin-bottom: clamp(2.5rem, 6vh, 4rem);
+}
+
+.bar,
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+.bar {
+  padding-bottom: 0.9rem;
+}
+
+.title,
+.status,
+.help,
+.actions button,
+.dark {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink-soft);
+}
+
+/* Indicator: grey when dark, brass while working, steady when solved. */
+.lamp {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--ink-faint);
+}
+
+.bench[data-powered='true'] .lamp {
+  background: var(--brass);
+  animation: blink 1.6s ease-in-out infinite;
+}
+
+.bench[data-solved='true'] .lamp {
+  background: var(--rust);
+  animation: none;
+}
+
+/* A slab of dark glass set into the light page. */
+.slab {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #0b0c11;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 2px 4px rgb(20 19 15 / 0.12),
+    0 3rem 5rem -2.5rem rgb(20 19 15 / 0.55);
+  transition: box-shadow 1s var(--ease-out);
+}
+
+.bench[data-solved='true'] .slab {
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    0 2px 4px rgb(20 19 15 / 0.12),
+    0 3rem 6rem -2rem color-mix(in srgb, var(--brass) 55%, transparent);
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: default;
+  touch-action: none;
+  outline: none;
+  transition: filter 0.8s var(--ease-out);
+}
+
+.canvas[data-over='move'] {
+  cursor: grab;
+}
+
+.canvas[data-over='turn'] {
+  cursor: alias;
+}
+
+.canvas[data-grab] {
+  cursor: grabbing;
+}
+
+.canvas:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--brass);
+}
+
+.bench[data-powered='false'] .canvas {
+  filter: brightness(0.6) saturate(0.6);
+}
+
+.dark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgb(255 255 255 / 0.5);
+  pointer-events: none;
+}
+
+.foot {
+  padding-top: 1rem;
+}
+
+.help {
+  max-width: 46rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.actions button {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.actions button:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.actions button:disabled {
+  color: var(--ink-faint);
+  cursor: not-allowed;
+}
+
+.actions button:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (hover: none) {
+  .mouse {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp {
+    animation: none !important;
+  }
+}
+
+/* On a phone the bench is small, so let it run edge to edge. */
+@media (max-width: 760px) {
+  .slab {
+    margin-inline: calc(var(--gutter) * -1);
+    border-radius: 0;
+  }
+}

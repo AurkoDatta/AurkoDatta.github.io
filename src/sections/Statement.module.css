@@ -1,0 +1,110 @@
+/* Taller than the screen: the extra height is the scroll distance over which
+   the paragraph is read. */
+.wrap {
+  position: relative;
+  z-index: 1;
+  height: 260vh;
+}
+
+.pin {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  align-content: center;
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+  height: 100svh;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.label {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 0.9rem 0 0;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* A hairline that fills as the paragraph is read. */
+.track {
+  flex: none;
+  width: 1px;
+  height: 7rem;
+  background: var(--rule);
+}
+
+.track span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  transform: scaleY(0);
+  transform-origin: center top;
+}
+
+.text {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4.3vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* --p runs 0 -> 1 per word as the scroll reaches it. */
+.text span {
+  --p: 1;
+  opacity: calc(0.13 + 0.87 * var(--p));
+  filter: blur(calc((1 - var(--p)) * 5px));
+}
+
+.text span[data-strong='true'] {
+  font-style: italic;
+  color: color-mix(in srgb, var(--rust) calc(var(--p) * 100%), var(--ink));
+}
+
+@media (max-width: 760px) {
+  .wrap {
+    height: 230vh;
+  }
+
+  .pin {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.5rem;
+  }
+
+  .track {
+    height: 1px;
+    width: 3rem;
+    margin-top: 0.45rem;
+  }
+
+  .track span {
+    transform-origin: left center;
+  }
+
+  .text {
+    max-width: none;
+    font-size: clamp(1.6rem, 7.4vw, 2.6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap {
+    height: auto;
+    padding-block: 6rem;
+  }
+
+  .pin {
+    position: static;
+    height: auto;
+  }
+}

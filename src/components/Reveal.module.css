@@ -1,0 +1,27 @@
+.reveal span {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(0.5em);
+  transition:
+    opacity 0.7s var(--ease-out),
+    filter 0.7s var(--ease-out),
+    transform 0.9s var(--ease-out);
+  transition-delay: calc(var(--delay, 0s) + var(--i) * 0.018s);
+}
+
+.reveal[data-inview='true'] span {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal span {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+}
