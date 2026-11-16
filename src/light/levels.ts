@@ -47,7 +47,7 @@ export const levels: Record<'experience' | 'projects', Level> = {
     ],
     receptors: [
       { id: 'sgvs', x: 90, y: 240, needs: 'white', label: '04' },
-      { id: 'rtx', x: 910, y: 250, needs: 'rust', label: '05' },
+      { id: 'framebrawl', x: 910, y: 250, needs: 'rust', label: '05' },
       { id: 'rbac-audit', x: 880, y: 520, needs: 'brass', label: '06' },
       { id: 'webhook-relay', x: 120, y: 500, needs: 'indigo', label: '07' },
     ],

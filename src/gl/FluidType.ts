@@ -98,7 +98,7 @@ export class FluidType {
   private readonly camera = new THREE.Camera();
   private readonly quad: THREE.Mesh<THREE.BufferGeometry, THREE.RawShaderMaterial>;
   private readonly text: TextTexture;
-  private readonly pointer = new PointerForce();
+  private readonly pointer = new PointerForce(() => this.size());
   private readonly resizeObserver: ResizeObserver;
 
   private readonly advect: THREE.RawShaderMaterial;
@@ -302,7 +302,17 @@ export class FluidType {
   }
 
   private toUv(clientX: number, clientY: number): { x: number; y: number } {
-    return { x: clientX / window.innerWidth, y: 1 - clientY / window.innerHeight };
+    const { width, height } = this.size();
+    return { x: clientX / width, y: 1 - clientY / height };
+  }
+
+  /**
+   * The canvas's own box, not the window: on a phone the window's height
+   * changes every time the browser toolbar slides, and the canvas does not.
+   */
+  private size(): { width: number; height: number } {
+    const { clientWidth, clientHeight } = this.options.canvas;
+    return { width: clientWidth || window.innerWidth, height: clientHeight || window.innerHeight };
   }
 
   /** A few slow opposing swirls, so the name is still drifting as it resolves. */
@@ -330,8 +340,7 @@ export class FluidType {
 
   private resize(): void {
     this.needsResize = false;
-    const width = window.innerWidth;
-    const height = window.innerHeight;
+    const { width, height } = this.size();
     const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
 
     this.text.draw(width, height, dpr);

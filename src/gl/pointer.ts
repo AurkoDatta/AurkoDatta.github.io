@@ -27,7 +27,8 @@ export class PointerForce {
   private readonly queue: Splat[] = [];
   private last: { x: number; y: number; t: number } | null = null;
 
-  constructor() {
+  /** `size` is the box the fluid covers, in client pixels. */
+  constructor(private readonly size: () => { width: number; height: number }) {
     window.addEventListener('pointermove', this.onMove, { passive: true });
     window.addEventListener('pointerleave', this.reset);
     window.addEventListener('pointercancel', this.reset);
@@ -59,8 +60,7 @@ export class PointerForce {
     const dt = Math.max((now - prev.t) / 1000, 1 / 240);
     if (dt > 0.25) return; // pointer was parked; do not count the gap as one move
 
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    const { width: w, height: h } = this.size();
     const dx = e.clientX - prev.x;
     const dy = e.clientY - prev.y;
 

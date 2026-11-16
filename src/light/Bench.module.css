@@ -78,7 +78,8 @@
   width: 100%;
   height: auto;
   cursor: default;
-  touch-action: none;
+  /* A finger on empty slab scrolls the page; one on a piece is claimed in JS. */
+  touch-action: pan-y;
   outline: none;
   transition: filter 0.8s var(--ease-out);
 }
@@ -180,5 +181,13 @@
   .slab {
     margin-inline: calc(var(--gutter) * -1);
     border-radius: 0;
+  }
+}
+
+/* A phone on its side: keep the whole bench on screen at once. */
+@media (max-height: 520px) {
+  .slab {
+    max-width: calc((100svh - 5.5rem) * 5 / 3);
+    margin-inline: auto;
   }
 }

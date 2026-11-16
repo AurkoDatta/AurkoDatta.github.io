@@ -21,27 +21,36 @@
   stroke: none;
 }
 
-/* --- rays ---------------------------------------------------------------- */
+/* --- rollback ------------------------------------------------------------ */
 
-.glint {
-  fill: var(--paper);
-  stroke: none;
-  animation: breathe 2.4s ease-in-out infinite;
+.frame {
+  opacity: 0.45;
+  stroke-width: 1.25;
 }
 
-.lamp {
+/* Runs five frames ahead, snaps back three, then carries on. */
+.playhead {
+  fill: var(--accent);
+  stroke: none;
+  animation: predict 4s linear infinite;
+}
+
+.rewind {
+  stroke: var(--accent);
+  stroke-width: 2.25;
+  opacity: 0;
+  animation: rewind 4s linear infinite;
+}
+
+.ghost {
+  stroke-dasharray: 4 5;
+  opacity: 0.6;
+}
+
+.predicted {
   fill: currentColor;
   stroke: none;
-  animation: breathe 1.6s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.ray {
-  stroke: var(--accent);
-  stroke-width: 2.5;
-  stroke-dasharray: 22 100;
-  animation: travel 2.8s linear infinite;
+  animation: drift 4s linear infinite;
 }
 
 /* --- chain --------------------------------------------------------------- */
@@ -100,19 +109,50 @@
   animation: blink 1.3s steps(2, jump-none) infinite;
 }
 
-@keyframes breathe {
+@keyframes predict {
+  0% {
+    translate: 0 0;
+  }
+  45% {
+    translate: 175px 0;
+  }
   50% {
-    scale: 1.25;
-    opacity: 0.7;
+    translate: 70px 0;
+  }
+  100% {
+    translate: 245px 0;
   }
 }
 
-@keyframes travel {
-  from {
-    stroke-dashoffset: 122;
+@keyframes rewind {
+  0%,
+  42%,
+  62%,
+  100% {
+    opacity: 0;
   }
-  to {
-    stroke-dashoffset: 0;
+  45%,
+  54% {
+    opacity: 1;
+  }
+}
+
+@keyframes drift {
+  0% {
+    translate: 0 0;
+  }
+  45% {
+    translate: 34px -6px;
+  }
+  50%,
+  60% {
+    translate: 0 0;
+  }
+  96% {
+    translate: -26px 4px;
+  }
+  100% {
+    translate: 0 0;
   }
 }
 

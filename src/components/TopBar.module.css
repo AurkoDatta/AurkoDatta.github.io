@@ -112,10 +112,27 @@
 
 @media (max-width: 560px) {
   .nav {
-    gap: 0.9rem;
-    padding: 0.7rem 1rem;
+    gap: 0;
+    padding: 0 0.55rem;
     font-size: 0.64rem;
     letter-spacing: 0.08em;
+  }
+
+  /* The link itself carries the padding, so the whole pill height is tappable.
+     The rolling reel needs a clipped one-line box, so it is dropped here. */
+  .nav a {
+    height: auto;
+    padding: 1rem 0.45rem;
+    overflow: visible;
+  }
+
+  .nav a span::after {
+    content: none;
+  }
+
+  .nav a:hover span,
+  .nav a:focus-visible span {
+    translate: none;
   }
 }
 

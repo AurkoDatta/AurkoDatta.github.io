@@ -8,7 +8,7 @@ import styles from './Emblem.module.css';
 export function Emblem({ kind }: { kind: EmblemKind }) {
   return (
     <svg className={styles.emblem} viewBox="0 0 320 180" role="img" aria-hidden="true" data-kind={kind}>
-      {kind === 'rays' && <Rays />}
+      {kind === 'rollback' && <Rollback />}
       {kind === 'chain' && <Chain />}
       {kind === 'fanout' && <Fanout />}
       {kind === 'mesh' && <Mesh />}
@@ -16,23 +16,25 @@ export function Emblem({ kind }: { kind: EmblemKind }) {
   );
 }
 
-/** Path tracer: rays leave a light, bounce off a sphere and a floor. */
-function Rays() {
-  const rays = [
-    'M52,34 L168,92 L262,40',
-    'M52,34 L150,112 L96,150 L20,128',
-    'M52,34 L190,104 L300,150',
-    'M52,34 L176,84 L226,18',
-  ];
+/**
+ * Rollback netcode: a playhead predicts ahead along the frames, the server
+ * disagrees, and it jumps back and simulates them again. Above, the predicted
+ * figure drifts off the server's outline and is pulled back onto it.
+ */
+function Rollback() {
   return (
     <>
-      <line className={styles.stroke} x1="8" y1="150" x2="312" y2="150" />
-      <circle className={styles.solid} cx="176" cy="110" r="38" />
-      <circle className={styles.glint} cx="162" cy="96" r="9" />
-      {rays.map((d, i) => (
-        <path key={d} className={styles.ray} d={d} pathLength={100} style={{ animationDelay: `${i * -0.7}s` }} />
+      <rect className={styles.ghost} x="146" y="26" width="28" height="42" rx="4" />
+      <rect className={styles.predicted} x="146" y="26" width="28" height="42" rx="4" />
+      <g className={styles.rewind}>
+        <path d="M211,104 C198,78 120,78 107,104" />
+        <path d="M105,91 l2,13 l12,-5" />
+      </g>
+      {Array.from({ length: 8 }, (_, i) => (
+        <rect key={i} className={styles.frame} x={22 + i * 35} y="112" width="29" height="26" rx="3" />
       ))}
-      <circle className={styles.lamp} cx="52" cy="34" r="11" />
+      <rect className={styles.playhead} x="22" y="112" width="29" height="26" rx="3" />
+      <line className={styles.stroke} x1="8" y1="152" x2="312" y2="152" />
     </>
   );
 }

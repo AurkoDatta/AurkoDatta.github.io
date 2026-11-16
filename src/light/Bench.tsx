@@ -90,23 +90,32 @@ export function Bench({ level, after, title }: Props) {
       return { x: (e.clientX - rect.left) / scale, y: (e.clientY - rect.top) / scale };
     };
 
-    /** What is under a point: a handle first, then a body. Reach grows as the bench shrinks. */
+    /**
+     * What is under a point. Reach grows as the bench shrinks, so on a phone the
+     * zones of neighbouring pieces overlap; the nearest handle or body wins,
+     * with a handle taking a tie.
+     */
     const pick = (x: number, y: number, touch: boolean): Grab | null => {
       const reach = (touch ? TOUCH_SLOP : 4) / Math.min(1, scale);
       const pieces = piecesRef.current;
-      for (let i = pieces.length - 1; i >= 0; i--) {
-        const h = handleOf(pieces[i]);
-        if (Math.hypot(x - h.x, y - h.y) < 13 + reach) return { id: pieces[i].id, mode: 'turn' };
-      }
+      let best: Grab | null = null;
+      let bestDistance = Infinity;
       for (let i = pieces.length - 1; i >= 0; i--) {
         const p = pieces[i];
-        const near =
-          p.kind === 'prism'
-            ? Math.hypot(x - p.x, y - p.y) < PRISM_SIDE * 0.5 + reach
-            : distanceToSegment(x, y, ...faceOf(p)) < 14 + reach;
-        if (near) return { id: p.id, mode: 'move', dx: p.x - x, dy: p.y - y };
+        const h = handleOf(p);
+        const toHandle = Math.hypot(x - h.x, y - h.y);
+        if (toHandle < 13 + reach && toHandle <= bestDistance) {
+          best = { id: p.id, mode: 'turn' };
+          bestDistance = toHandle;
+        }
+        const toBody = p.kind === 'prism' ? Math.hypot(x - p.x, y - p.y) : distanceToSegment(x, y, ...faceOf(p));
+        const limit = p.kind === 'prism' ? PRISM_SIDE * 0.5 + reach : 14 + reach;
+        if (toBody < limit && toBody < bestDistance) {
+          best = { id: p.id, mode: 'move', dx: p.x - x, dy: p.y - y };
+          bestDistance = toBody;
+        }
       }
-      return null;
+      return best;
     };
 
     const draw = (now: number) => {
@@ -191,6 +200,20 @@ export function Bench({ level, after, title }: Props) {
       canvas.setPointerCapture(e.pointerId);
       canvas.dataset.grab = hit.mode;
       e.preventDefault();
+    };
+
+    // touch-action lets the page pan from the bench. A touch that lands on a
+    // piece must not, and the only way to say so per touch is to cancel its
+    // touchstart; the pointer events that drive the drag still arrive.
+    const onTouchStart = (e: TouchEvent) => {
+      if (grab) {
+        e.preventDefault();
+        return;
+      }
+      const t = e.changedTouches[0];
+      if (!t || animRef.current) return;
+      const p = toBench(t);
+      if (pick(p.x, p.y, true)) e.preventDefault();
     };
 
     const onMove = (e: PointerEvent) => {
@@ -278,6 +301,7 @@ export function Bench({ level, after, title }: Props) {
     canvas.addEventListener('pointermove', onMove);
     canvas.addEventListener('pointerup', onUp);
     canvas.addEventListener('pointercancel', onUp);
+    canvas.addEventListener('touchstart', onTouchStart, { passive: false });
     canvas.addEventListener('wheel', onWheel, { passive: false });
     canvas.addEventListener('keydown', onKey);
 
@@ -289,6 +313,7 @@ export function Bench({ level, after, title }: Props) {
       canvas.removeEventListener('pointermove', onMove);
       canvas.removeEventListener('pointerup', onUp);
       canvas.removeEventListener('pointercancel', onUp);
+      canvas.removeEventListener('touchstart', onTouchStart);
       canvas.removeEventListener('wheel', onWheel);
       canvas.removeEventListener('keydown', onKey);
     };

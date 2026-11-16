@@ -79,6 +79,7 @@
   .pin {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 1.5rem;
+    padding-block: 4.75rem 3.75rem;
   }
 
   .track {
@@ -93,7 +94,20 @@
 
   .text {
     max-width: none;
-    font-size: clamp(1.6rem, 7.4vw, 2.6rem);
+    /* Capped by height too, so the whole paragraph fits a short phone. */
+    font-size: clamp(1.2rem, min(7.4vw, 4.3svh), 2.6rem);
+  }
+}
+
+/* A phone on its side: size the paragraph to the height so it all fits. */
+@media (max-height: 520px) and (min-width: 761px) {
+  .pin {
+    padding-block: 4.5rem 1rem;
+  }
+
+  .text {
+    max-width: none;
+    font-size: clamp(1.1rem, min(4.3vw, 6.2svh), 4.4rem);
   }
 }
 

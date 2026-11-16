@@ -27,6 +27,8 @@ export interface BenchRecord {
 }
 
 const STORAGE_KEY = 'aurko.light.v1';
+/** Entries that were replaced: a visitor who lit the old one keeps the slot lit. */
+const RENAMED: Record<string, string> = { rtx: 'framebrawl' };
 
 /** Slow Lissajous paths for three faint clouds of colour in the fluid. */
 const CLOUDS: { color: InkColor; ax: number; ay: number; px: number; py: number }[] = [
@@ -242,7 +244,9 @@ export class Game {
         solved?: unknown[];
         benches?: Record<string, BenchRecord>;
       };
-      for (const [id, beam] of Object.entries(data.unlocked ?? {})) if (isBeam(beam)) this.unlocked.set(id, beam);
+      for (const [id, beam] of Object.entries(data.unlocked ?? {})) {
+        if (isBeam(beam)) this.unlocked.set(RENAMED[id] ?? id, beam);
+      }
       for (const id of data.solved ?? []) if (typeof id === 'string') this.solved.add(id);
       for (const [id, record] of Object.entries(data.benches ?? {})) {
         if (Array.isArray(record?.pieces)) this.benches.set(id, { pieces: record.pieces, segments: record.segments ?? null });

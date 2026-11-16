@@ -1,7 +1,7 @@
 import type { InkColor } from '../game/Game';
 import type { Entry } from './experience';
 
-export type EmblemKind = 'mesh' | 'rays' | 'chain' | 'fanout';
+export type EmblemKind = 'mesh' | 'rollback' | 'chain' | 'fanout';
 
 export interface Project extends Entry {
   emblem: EmblemKind;
@@ -29,21 +29,22 @@ export const projects: Project[] = [
     stack: ['C#', '.NET', 'Avalonia', 'Go', 'WebRTC', 'C++', 'FFmpeg'],
   },
   {
-    id: 'rtx',
-    emblem: 'rays',
+    id: 'framebrawl',
+    emblem: 'rollback',
     ink: 'rust',
-    title: 'RTX',
-    subtitle: 'Path tracer with live render streaming',
+    title: 'Framebrawl',
+    subtitle: 'Rollback netcode for a 3D physics brawler',
     summary:
-      'A Monte Carlo path tracer written in Rust. A Node API runs it as a child process per job and streams the image to a React scene editor over WebSockets while samples accumulate.',
+      'A two-to-four player brawler built to show its netcode. One deterministic Rust simulation runs natively on the server and as WebAssembly in the browser; clients predict ahead and roll back when the server disagrees.',
     details: [
-      'Bounding volume hierarchy for ray–object acceleration.',
-      'Four materials: diffuse, metal, glass with Fresnel and Snell refraction, and emissive.',
-      'Cosine-weighted sampling and next-event estimation for area lights.',
-      'Accounts, saved scenes and a render gallery in PostgreSQL.',
+      'Bit-identical across machines: a seeded four-player match is checksummed every frame for 10,000 frames on x86_64, arm64 and WebAssembly in Chromium, Firefox and WebKit.',
+      'Only two-byte inputs travel, about 1 KB/s each way. Five minutes at a 150 ms round trip and 5% loss: no desyncs and 599 of 599 checkpoints verified.',
+      'Rolling back eight frames costs about 0.2 ms in the browser, against a 4 ms budget.',
+      'A Netcode Lab runs server and client in one tab over a simulated link; corrupt the client and a bisect names the first wrong frame and field.',
+      'A replay is the seed, the settings and the inputs, about 6 KB a minute, and is verified by simulating it again.',
     ],
-    stack: ['Rust', 'Node.js', 'React', 'PostgreSQL'],
-    href: repo('RTX'),
+    stack: ['Rust', 'WebAssembly', 'WebRTC', 'TypeScript', 'three.js'],
+    href: repo('framebrawl'),
   },
   {
     id: 'rbac-audit',

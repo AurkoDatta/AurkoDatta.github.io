@@ -228,6 +228,17 @@ export function Stack() {
       e.preventDefault();
     };
 
+    // The field pans the page vertically, which would cancel a lens being
+    // dragged up or down. A touch that starts on a lens keeps the page still.
+    const onTouchStart = (e: TouchEvent) => {
+      const t = e.changedTouches[0];
+      if (!t) return;
+      const rect = field.getBoundingClientRect();
+      const x = t.clientX - rect.left;
+      const y = t.clientY - rect.top;
+      if (held || bodies.some((b) => Math.hypot(b.x - x, b.y - y) < b.r)) e.preventDefault();
+    };
+
     const onMove = (e: PointerEvent) => {
       if (!held) return;
       const p = local(e);
@@ -265,6 +276,7 @@ export function Stack() {
     field.addEventListener('pointermove', onMove);
     field.addEventListener('pointerup', onUp);
     field.addEventListener('pointercancel', onUp);
+    field.addEventListener('touchstart', onTouchStart, { passive: false });
 
     return () => {
       stop();
@@ -274,6 +286,7 @@ export function Stack() {
       field.removeEventListener('pointermove', onMove);
       field.removeEventListener('pointerup', onUp);
       field.removeEventListener('pointercancel', onUp);
+      field.removeEventListener('touchstart', onTouchStart);
     };
   }, [game, mode]);
 

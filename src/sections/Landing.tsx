@@ -59,9 +59,9 @@ export function Landing() {
       <div className={styles.center}>
         <p className={`${styles.chip} glass`}>
           <span className={styles.dot} />
-          Computer Science, McMaster University
+          <span>Computer Science, McMaster University</span>
           <span className={styles.sep} />
-          Graduating April 2027
+          <span>Graduating April 2027</span>
         </p>
         <h1 ref={nameRef} className={styles.name} aria-label="Aurko Datta">
           <span data-word data-color="--indigo" className={styles.first}>

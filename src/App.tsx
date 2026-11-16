@@ -15,7 +15,7 @@ import { Stack } from './sections/Stack';
 import { Statement } from './sections/Statement';
 
 const statement =
-  'I am a computer science student at *McMaster,* graduating in April 2027. I have spent *three co-op terms* on Java and Spring Boot backend teams at CIBC. On my own time I build things to find out how they work: *a path tracer,* *a webhook relay,* and an audit log the database *refuses to rewrite.*';
+  'I am a computer science student at *McMaster,* graduating in April 2027. I have spent *three co-op terms* on Java and Spring Boot backend teams at CIBC. On my own time I build things to find out how they work: *rollback netcode,* *a webhook relay,* and an audit log the database *refuses to rewrite.*';
 
 export function App() {
   const [game] = useState(() => new Game(experience.length + projects.length));

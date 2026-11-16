@@ -101,6 +101,19 @@
   visibility: hidden;
 }
 
+@media (max-width: 480px) {
+  .row {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+  }
+
+  .link {
+    padding: 0.9rem 0.95rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .row[data-mode='live'] .link {
     animation: land 1s var(--ease-out) backwards;

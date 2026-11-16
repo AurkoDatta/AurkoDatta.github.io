@@ -44,11 +44,13 @@
 }
 
 @media (max-width: 760px) {
+  /* Bottom corner, clear of the home indicator. Stacking it under the top bar
+     kept two rows of chrome over the page and over the seals. */
   .hud {
     left: auto;
     right: var(--gutter);
-    bottom: auto;
-    top: 4.75rem;
+    bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
+    padding: 0.6rem 0.95rem;
   }
 }
 
